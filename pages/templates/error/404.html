@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}404 - Not Found!{% endblock %}
+
+{% block view_page_body %}
+<div class="text-center">
+  <img src="https://raw.githubusercontent.com/SAWARATSUKI/KawaiiLogos/main/ResponseCode/404%20NotFound.png" style="width: 50vw;" unselectable>
+  <p class="mb-3">{{ error | safe }}</b></p>
+  <a href='{{ url_for("view.home.homepage") }}' class="btn btn-outline-primary">Go to Home</a>
+</div>
+{% endblock %}

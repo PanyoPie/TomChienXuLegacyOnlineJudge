@@ -1,0 +1,17 @@
+Flask
+Flask-Admin
+Flask-Login
+Flask-SocketIO
+Flask-SQLAlchemy
+Flask-WTF
+markdown2[all]
+psutil
+python-dotenv
+python-socketio
+websocket-client
+SQLAlchemy
+Werkzeug
+WTForms==3.1.2
+pytz
+requests
+waitress

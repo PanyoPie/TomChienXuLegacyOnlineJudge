@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ problem.problem_name }}{% endblock %}
+
+{% block additional_styles %}
+<style>
+  body {
+    margin: auto;
+  }
+
+  .main-body {
+    padding-top: 0;
+  }
+
+  .container-fluid {
+    padding: 0 1em!important;
+    margin: 0!important;
+  }
+
+  #info-table * {
+    border: 0 !important;
+  }
+</style>
+{% endblock %}
+
+{% block navbar %}
+{% endblock %}
+
+{% block view_page_body %}
+  <h2 class="mb-1">{{ problem.problem_name }}</h2>
+  <hr class="close-divider mt-0">
+
+  <div class="text-center">
+    <span><i class="bi bi-pen-fill"></i> <b>Author:</b> {{ problem.author.render_display | safe }}</span>
+  </div>
+
+  <hr class="close-divider">
+
+  <div class="row">
+    <div class="col-auto">
+      <i class="bi bi-clock-fill"></i> <b>Time limit:</b> {{ problem.time_limit }}s
+      <br>
+      <i class="bi bi-file-earmark-diff-fill"></i> <b>Memory limit:</b> {{ problem.memory_limit }} Mb
+    </div>
+    <div class="col-auto">
+      <i class="bi bi-hdmi-fill"></i> <b>Input:</b> stdin
+      <br>
+      <i class="bi bi-printer-fill"></i> <b>Output:</b> stdout
+    </div>
+    <div class="col-auto">
+      <i class="bi bi-broadcast-pin"></i> <b>Score:</b></td> {{ problem.point }} <b>({{ problem.problem_judging_type.name }})</b>
+      <br>
+      <i class="bi bi-bookmarks-fill"></i> <b>Category:</b> {{ problem.problem_category.name }}
+    </div>
+  </div>
+
+  <hr class="close-divider">
+
+  {{ problem.problem_legend | safe }}
+{% endblock %}
+
+{% block footer %}
+{% endblock %}

@@ -1,0 +1,104 @@
+[
+  [
+    {
+      "accepted_or_not": true,
+      "return_result": "1",
+      "status_code": "AC",
+      "standard_error_result": "",
+      "point": 1.0,
+      "feedback": "Good job! You guessed the number using just 22 guesses.",
+      "time": 1,
+      "memory": 1.99609375
+    },
+    {
+      "accepted_or_not": true,
+      "return_result": "1000000",
+      "status_code": "AC",
+      "standard_error_result": "",
+      "point": 1.0,
+      "feedback": "Good job! You guessed the number using just 21 guesses.",
+      "time": 1,
+      "memory": 1.96484375
+    },
+    {
+      "accepted_or_not": true,
+      "return_result": "612243",
+      "status_code": "AC",
+      "standard_error_result": "",
+      "point": 1.0,
+      "feedback": "Good job! You guessed the number using just 22 guesses.",
+      "time": 1,
+      "memory": 1.96484375
+    },
+    {
+      "accepted_or_not": true,
+      "return_result": "914933",
+      "status_code": "AC",
+      "standard_error_result": "",
+      "point": 1.0,
+      "feedback": "Good job! You guessed the number using just 22 guesses.",
+      "time": 1,
+      "memory": 2.00390625
+    },
+    {
+      "accepted_or_not": true,
+      "return_result": "328987",
+      "status_code": "AC",
+      "standard_error_result": "",
+      "point": 1.0,
+      "feedback": "Good job! You guessed the number using just 22 guesses.",
+      "time": 1,
+      "memory": 1.9609375
+    },
+    {
+      "accepted_or_not": true,
+      "return_result": "574677",
+      "status_code": "AC",
+      "standard_error_result": "",
+      "point": 1.0,
+      "feedback": "Good job! You guessed the number using just 22 guesses.",
+      "time": 1,
+      "memory": 1.98046875
+    },
+    {
+      "accepted_or_not": true,
+      "return_result": "649909",
+      "status_code": "AC",
+      "standard_error_result": "",
+      "point": 1.0,
+      "feedback": "Good job! You guessed the number using just 22 guesses.",
+      "time": 1,
+      "memory": 1.9609375
+    },
+    {
+      "accepted_or_not": true,
+      "return_result": "623445",
+      "status_code": "AC",
+      "standard_error_result": "",
+      "point": 1.0,
+      "feedback": "Good job! You guessed the number using just 21 guesses.",
+      "time": 1,
+      "memory": 1.984375
+    },
+    {
+      "accepted_or_not": true,
+      "return_result": "623649",
+      "status_code": "AC",
+      "standard_error_result": "",
+      "point": 1.0,
+      "feedback": "Good job! You guessed the number using just 22 guesses.",
+      "time": 1,
+      "memory": 1.99609375
+    },
+    {
+      "accepted_or_not": true,
+      "return_result": "236342",
+      "status_code": "AC",
+      "standard_error_result": "",
+      "point": 1.0,
+      "feedback": "Good job! You guessed the number using just 22 guesses.",
+      "time": 1,
+      "memory": 1.97265625
+    }
+  ]
+]
