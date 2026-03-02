@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% from "helper/pagination.html" import render_pagination %}
+{% block title %}Submission List{% endblock %}
+
+{% set banner_color = {"AC": "success", "WA": "danger", "TLE": "secondary", "RTE": "warning", "IR": "warning", "MLE": "warning", "OLE": "danger", "IE": "danger"} %}
+
+{% block view_page_body %}
+{{ header("All submissions") }}
+{% if submissions.items %}
+{{ render_pagination(submissions, endpoint) }}
+<div class="row">
+  <div class="col-xl-2 col-lg-4 mb-3">
+    <div class="card rounded-top-0">
+      <h5 class="card-header rounded-top-0 bg-info-subtle text-info-emphasis">Submission Statistics</h5>
+      <div class="card-body pb-0">
+        <div class="text-center" style="max-width: 40vw">
+          <canvas id="status-canvas" class="text-center"></canvas>
+          <p class="card-text my-3">Total: <b>{{ submission_statistics.total }}</b> submissions</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl col-lg-auto">
+    <div class="table-responsive">
+      <table class="table-sm table table-hover table-bordered">
+        <tbody>
+          {% for submission in submissions %}
+          <tr>
+            {% if submission.judging %}
+            <td class="text-nowrap text-center col-auto bg-secondary-subtle text-secondary-emphasis" style="white-space: nowrap!important;">
+              <div>
+                <span class="h5">Pending</span>
+              </div>
+              <div class="px-2">
+                <small><b>Judging</b>, {{ submission.programming_language.language_full_name }}</small>
+              </div>
+            </td>
+            {% else %}
+            <td class="text-nowrap text-center col-auto bg-{{ banner_color[submission.status] }}-subtle text-{{ banner_color[submission.status] }}-emphasis" style="white-space: nowrap!important;">
+              <div>
+                <span class="h5">{{ submission.correct_count }} / {{ submission.all_test_count }}</span>
+              </div>
+              <div class="px-2">
+                <small><b>{{ submission.status }}</b>, {{ submission.programming_language.language_full_name }}</small>
+              </div>
+            </td>
+            {% endif %}
+            <td class="px-3 col-11 align-middle">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <div>
+                    <a class="fs-5" href="{{ url_for('view.problems.problem_view', problem_code=submission.problem.problem_code) }}"><b>{{ submission.problem.problem_name }}</b></a>
+                  </div>
+                  <div>
+                    By {{ submission.author.render_display | safe }}, <span class="time-from-now" since="{{ submission.time_timezone }}"></span>
+                  </div>
+                </div>
+                <div class="align-self-center">
+                  <a href="{{ url_for('view.submissions.submission_view', submission_id=submission.id) }}">View</a>
+                  •
+                  <a href="{{ url_for('submission.edit_view', id=submission.id) }}">Admin</a>
+                  •
+                  <a href="#rejudge" class="rejudge" submission="{{ submission.id }}">Rejudge</a>
+                </div>
+              </div>
+            </td>
+            {% if submission.judging %}
+            <td class="text-nowrap text-center col-auto bg-secondary-subtle text-secondary-emphasis" style="white-space: nowrap!important;">
+              <div class="spinner-border align-middle" role="status"></div>
+            </td>
+            {% else %}
+            <td class="text-nowrap text-center col-auto bg-{{ banner_color[submission.status] }}-subtle text-{{ banner_color[submission.status] }}-emphasis" style="white-space: nowrap!important;">
+              <div>
+                <span class="h5">{{ submission.resources_used[0] }}s</span>
+              </div>
+              <div class="px-2">
+                {{ submission.resources_used[1] }} Mb
+              </div>
+            </td>
+            {% endif %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{{ render_pagination(submissions, endpoint) }}
+{% else %}
+<div class="alert alert-warning" role="alert">
+  There are no submissions which are available.
+</div>
+{% endif %}
+{% endblock %}
+
+{% block additional_scripts %}
+<script src="{{ url_for('static', filename='js/rejudge.js') }}"></script>
+<script>
+  document.querySelectorAll("a.rejudge").forEach((element) => {
+    element.addEventListener("click", () => {
+      rejudge(parseInt(element.getAttribute("submission")));
+    });
+  });
+
+  const statusCanvas = document.getElementById("status-canvas");
+
+  new Chart(statusCanvas, {
+    type: "pie",
+    data: {
+      labels: ["AC", "WA", "RTE", "IR", "OLE", "MLE", "TLE", "IE"],
+      datasets: [{
+        data: [12, 19, 3, 5, 2, 3, 2, 3],
+        borderWidth: 1,
+        backgroundColor: [
+          "rgba(75, 192, 192, 0.2)",
+          "rgba(255, 99, 132, 0.2)",
+          "rgba(255, 206, 86, 0.2)",
+          "rgba(255, 206, 86, 0.2)",
+          "rgba(255, 99, 132, 0.2)",
+          "rgba(255, 206, 86, 0.2)",
+          "rgba(209, 210, 212, 0.2)",
+          "rgba(255, 99, 132, 0.2)"
+        ],
+        borderColor: [
+          "rgba(75, 192, 192, 1)",
+          "rgba(255, 99, 132, 1)",
+          "rgba(255, 206, 86, 1)",
+          "rgba(255, 206, 86, 1)",
+          "rgba(255, 99, 132, 1)",
+          "rgba(255, 206, 86, 1)",
+          "rgba(209, 210, 212, 1)",
+          "rgba(255, 99, 132, 1)"
+        ]
+      }]
+    }
+  });
+</script>
+{% endblock %}

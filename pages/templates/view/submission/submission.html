@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% block title %}Submission of {{ submission.problem.problem_name }}{% endblock %}
+
+{% block additional_styles %}
+<style type="text/css" media="screen">
+  #codeblock {
+    position: relative;
+    width: 100%;
+    font-size: 15px;
+  }
+
+  .ace_editor textarea:read-only ~ .ace_scroller .ace_cursor-layer,
+  .ace_editor textarea:read-only ~ .ace_scroller .ace_marker-layer .ace_bracket {
+    display: none;
+  }
+</style>
+{% endblock %}
+
+{% macro render_result(data) -%}
+  {% set banner_color = {"AC": "success", "WA": "danger", "TLE": "secondary", "RTE": "warning", "IR": "warning", "MLE": "warning", "OLE": "danger", "IE": "danger"} %}
+  {% for batch in data %}
+    {% set parent_loop = loop %}
+    {% set more_than_one_batch = (data | length != 1) %}
+    {% if more_than_one_batch %}
+    <b>Batch #{{ parent_loop.index }}:</b>
+    {% endif %}
+    {% for result in batch %}
+    <li class="ps-3">
+      <a data-bs-toggle="collapse" href="#batch_{{ parent_loop.index }}_{{ loop.index }}"><b>[Feedback]</b></a>
+      <b>Case #{{ loop.index }}:</b> 
+      {% if result.status_code == "AC" %}
+        <b><span class="text-{{ banner_color[result.status_code] }}">Accepted (AC)</span></b> [{{ "%.2f" | format(result.time) }}s; {{ "%.2f" | format(result.memory) }} MB]
+      {% elif result.status_code == "WA" %}
+        <b><span class="text-{{ banner_color[result.status_code] }}">Wrong Answer (WA)</span></b> [{{ "%.2f" | format(result.time) }}s; {{ "%.2f" | format(result.memory) }} MB]
+      {% elif result.status_code == "TLE" %}
+        <b><span class="text-{{ banner_color[result.status_code] }}">Time Limit Exceeded (TLE)</span></b> [>{{ "%.2f" | format(result.time) }}s; {{ "%.2f" | format(result.memory) }} MB]
+      {% elif result.status_code == "RTE" %}
+        <b><span class="text-{{ banner_color[result.status_code] }}">Runtime Error/Exception (RTE)</span></b>
+      {% elif result.status_code == "IR" %}
+        <b><span class="text-{{ banner_color[result.status_code] }}">Invalid Return (IR)</span></b>
+      {% elif result.status_code == "MLE" %}
+        <b><span class="text-{{ banner_color[result.status_code] }}">Memory Limit Exceeded (MLE)</span></b>
+      {% elif result.status_code == "OLE" %}
+        <b><span class="text-{{ banner_color[result.status_code] }}">Output Limit Exceeded (OLE)</span></b>
+      {% else %}
+        <b><span class="text-{{ banner_color[result.status_code] }}">Internal Error (IE)</span></b>
+      {% endif %}
+      <div class="collapse" id="batch_{{ parent_loop.index }}_{{ loop.index }}">
+        <div class="callout callout-{{ banner_color[result.status_code] }} mb-2">
+          <ul class="no-bullets">
+            <li><b>Judge's feedback:</b> {{ result.feedback | safe }}</li>
+            <li><b>Points received:</b> {{ result.point }}</li>
+            {% if result.standard_error_result and SHOW_STANDARD_ERROR %}
+            <li><b>Standard error:</b>
+              <pre><code>{{ result.standard_error_result | safe }}</code></pre>
+            </li>
+            {% endif %}
+            {% if result.return_result and SHOW_STANDARD_ERROR %}
+            <li><b>Returned result</b> (Output on <i>Standard Output Stream Line</i>)<b>:</b>
+              <pre><code>{{ result.return_result }}</code></pre>
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  {% endfor %}
+{%- endmacro %}
+
+{% block view_page_body %}
+<input type="hidden" id="submission-authentication" value="{{ submission.submission_authentication }}">
+<div>
+  <h2 class="title">Submission of <a href="{{ url_for('view.problems.problem_view', problem_code=submission.problem.problem_code) }}">{{ submission.problem.problem_name }}</a> by {{ submission.author.render_display | safe }}</h2>
+  <hr class="close">
+
+  <ul>
+    <li>Author: {{ submission.author.render_display | safe }}</li>
+    <li>Problem: <b>{{ submission.problem.problem_name }}</b> ({{ submission.problem.problem_code }})</li>
+    <li>Submitted At: <b>{{ submission.time_timezone }}</b>
+    <li>Programming Language: <b>{{ submission.programming_language.language_full_name }}</b></li>
+    <li>Judged By: <b>{{ submission.judge.name }}</b></li>
+  </ul>
+
+  <b>Debug:</b>
+  <ul>
+    <li>Judging Status: {% if submission.judging %}<b class="text-secondary">Currently in Judging Process</b>{% else %}<b class="text-success">Completed Judging Process</b>{% endif %}</li>
+    <li>Socket Connection Status: <b id="socket-connection-status-span" class="text-secondary">Pending...</b></li>
+  </ul>
+
+  <h4 class="section-title"><b>Operator</b></h4>
+  <hr class="close">
+  <div class="operator mb-3">
+    {# 
+      # TomChienXu Note: Literally no fucking one uses this button ._.
+      # So no need to keep this claiming so much area. More epic functional buttons in the future!
+
+      <a class="btn btn-outline-primary" href="{{ url_for('view.home.homepage') }}">Click to go home</a>
+    #}
+    <a class="btn btn-outline-primary ms-1" href="{{ url_for('view.problems.problem_view', problem_code=submission.problem.problem_code) }}">Click to see the problem again</a>
+    <a class="btn btn-outline-primary ms-1" href="{{ url_for('view.problems.problem_submit', problem_code=submission.problem.problem_code) }}">Click to resubmit</a>
+    {% if current_user.is_authenticated and current_user.role.check("ADMIN") %}
+      <a class="btn btn-outline-warning ms-1" href="{{ url_for('view.submissions.submission_raw', submission_id=submission.id) }}">Click to view raw as Admin</a>
+      <button id="btn-rejudge" submission="{{ submission.id }}" class="btn btn-outline-warning ms-1">Click to rejudge</button>
+      <a class="btn btn-outline-warning ms-1" href="{{ url_for('submission.edit_view', id=submission.id) }}">Click to edit as Admin</a>
+      {% endif %}
+  </div>
+
+  <div class="d-flex justify-content-between">
+    <h4 class="section-title"><b>Submission</b></h4>
+    <span>[<a href="{{ url_for('view.submissions.submission_raw', submission_id=submission.id) }}">Raw</a>]</span>
+  </div>
+  <hr class="close">
+  <div id="codeblock" class="mb-3">{{ submission.code }}</div>
+  {# 
+  {{ submission.markdown_code | safe }}
+  #}
+
+  <h4 class="section-title"><b>Result</b></h4>
+  <hr class="close">
+  <ul class="no-bullets" id="result-section">
+    {{ render_result(submission.result) }}
+  </ul>
+
+  <br>
+  <h4 class="section-title"><b>Debug</b></h4>
+  <hr class="close">
+  <ul>
+    <li>
+      Submission Authentication: 
+      {% if current_user.role.check("ADMIN") or current_user.id == submission.author.id %}
+      <b>{{ submission.submission_authentication }}</b>
+      {% else %}
+      <b>Hidden (due to security reasons)</b>
+      {% endif %}
+    </li>
+    <li>Judge Authentication: <b>{{ submission.judge_authentication }}</b></li>
+  </ul>
+</div>
+{% endblock %}
+
+{% block additional_scripts %}
+<script src="{{ url_for('static', filename='js/submission.js') }}"></script>
+<script src="{{ url_for('static', filename='js/rejudge.js') }}"></script>
+
+<script>
+  var codeblock = ace.edit("codeblock");
+
+  codeblock.setHighlightActiveLine(false);
+  codeblock.setHighlightGutterLine(false);
+  codeblock.setShowPrintMargin(false);
+  codeblock.session.setMode("ace/mode/c_cpp");
+  codeblock.setReadOnly(true);
+  codeblock.setOptions({
+      maxLines: Infinity,
+  });
+
+  // codeblock.setOption("showPrintMargin", false);
+
+  // stop = function(e) {e.stop()}
+  // codeblock.on("guttermousedown", stop, true);
+  // codeblock.on("gutterclick", stop, true);
+  // codeblock.on("gutterdblclick", stop, true);
+  // codeblock.on("guttermousemove", stop, true);
+  // codeblock.on("click", stop, true);
+  // codeblock.on("mousedown", stop, true);
+
+  // codeblock.getSession().selection.on("changeSelection", function (e) {
+  //   codeblock.getSession().selection.clearSelection();
+  // });
+
+</script>
+{% endblock %}

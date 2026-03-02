@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Admin Testcase Management{% endblock %}
+
+{% block view_page_body %}
+{{ header("Admin Testcase Management - Index Page") }}
+{{ render_pagination(problems, endpoint) }}
+
+<div class="table-responsive">
+  <table class="table-sm table-striped table table-hover table-bordered">
+    <thead class="table-dark">
+      <tr>
+        <th scope="col" class="col-md-auto"><i class="bi bi-eye"></i></th>
+        <th scope="col" class="col-md-auto text-center">Submissible</th>
+        <th scope="col" class="col-md-auto">Name</th>
+        <th scope="col" class="col-md-auto">Problem Code</th>
+        <th scope="col" class="col-md-auto">Author</th>
+        <th scope="col" class="col-md-auto text-center">Allow Submitting</th>
+        <th scope="col" class="col-md-auto text-center">Custom Checker</th>
+        <th scope="col" class="col-md-auto text-center">Batches/Cases</th>
+        <th scope="col" class="col-md-auto text-center">AC/Total/Percentage</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for problem in problems %}
+      <tr>
+        <td class="align-middle text-center">{{ tick(problem.visibility) }}</td>
+        <td class="align-middle text-center">{{ tick(problem.is_submissible) }}</td>
+        <td class="align-middle px-3"><a href="{{ url_for('view.problems.problem_view', problem_code=problem.problem_code) }}">{{ problem.problem_name }}</a></td>
+        <td class="align-middle px-3"><a href="{{ url_for('view.problems.problem_view', problem_code=problem.problem_code) }}">{{ problem.problem_code }}</a></td>
+        <td class="align-middle">{{ problem.author.render_display | safe }}</td>
+        <td class="align-middle text-center">{{ tick(problem.allow_submitting) }}</td>
+        <td class="align-middle text-center">{{ tick(problem.problem_testcase_custom_checker) }}</td>
+        <td class="align-middle text-center">{{ problem.statistics.number_of_batches }} batches; {{ problem.statistics.number_of_cases }} cases</td>
+        <!-- <td class="align-middle text-center">{{ problem.statistics.number_of_AC_submissions }}; {{ problem.statistics.number_of_submissions }}; {{ problem.statistics.AC_percentage }}%</td> -->
+        <td class="align-middle text-center">
+          <div class="d-flex align-items-start justify-content-around">
+            <span>{{ "%3d" % problem.statistics.number_of_AC_submissions }}</span>
+            <span>{{ "%3d" % problem.statistics.number_of_submissions }}</span>
+            <span>{{ "%3.3f" % problem.statistics.AC_percentage }}%</span>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{{ render_pagination(problems, endpoint) }}
+{% endblock %}

@@ -1,0 +1,119 @@
+<!-- <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+  </head>
+  <body>
+    <div class="container">
+      <button class="btn btn-danger my-5 rounded-0">abc</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
+  </body>
+</html> -->
+<!-- 
+- **Gợi ý hướng làm:**
+- Bài này có rất nhiều cách làm như ***Prefix Sum, Dynamic Programming, etc...*** nhưng đa phần trong số này đều phải dùng trên dưới $3$ vòng lặp với độ phức tạp thời gian là $O(n^2)$ hay $O(n\log{n})$.
+- Chúng ta cũng có thể áp dụng ***Quy tắc cộng*** và ***Quy tắc nhân*** trong kiến thức **Toán Đại số** lớp $11$ với chỉ $1$ vòng lặp với độ phức tạp thời gian là $O(n)$.
+
+<div class="accordion">
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ac_d_code">
+        **<span class="text-success">AC'd</span> code by** [user:cheeseytunaa]:
+      </button>
+    </h2>
+    <div id="ac_d_code" class="accordion-collapse collapse">
+      <div class="accordion-body">
+        <div class="codehilite">
+          <pre><span></span><code><span class="kn">import</span> <span class="nn">sys</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdin</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"</span><span class="se">\r\n</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">def</span> <span class="nf">solve</span><span class="p">():</span>
+  <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+  <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">line</span><span class="p">)</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="mi">1</span><span class="p">:]]</span>
+  <span class="n">b</span> <span class="o">=</span> <span class="mi">0</span>
+
+  <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"*"</span><span class="p">:</span>
+      <span class="nb">print</span><span class="p">(</span><span class="s2">"GAME OVER"</span><span class="p">)</span>
+      <span class="k">return</span>
+    <span class="k">elif</span> <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"*"</span><span class="p">:</span>
+        <span class="n">b</span> <span class="o">+=</span> <span class="mi">1</span>
+
+  <span class="nb">print</span><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="n">b</span><span class="p">)</span>
+
+<span class="n">solve</span><span class="p">()</span>
+</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+> #### The contents of this flat page are based on:
+ - Don Mill's Online Judge ([here](https://dmoj.ca/about/codes))
+ - VNOJ: VNOI Online Judge ([here](https://oj.vnoi.info/faq))
+ - Luyencode Online Judge ([here](https://luyencode.net/faq))
+>
+> We appreciate your contributions, thanks!
+
+This page lists all status codes encountered on the <b class="rgb">TomChienXuOJ** and their descriptions. It should be noted that it is possible for a case to be given multiple status codes (indeed, this is usually the case for non-<b class="text-success">AC** verdicts), in which case the one with the highest priority will be displayed. This page lists status codes in order of increasing priority.
+
+<div class="table-responsive" markdown="1">
+  <table class="table-sm table-striped table table-hover table-bordered">
+    <thead class="table-dark">
+      <tr>
+        <th scope="col" class="col-sm-3">Status Code</th>
+        <th scope="col" class="col-sm-1">Abbreviation Form</th>
+        <th scope="col" class="col-sm">Explanation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>**Accepted**</td>
+        <td class="text-success text-center">**AC**</td>
+        <td>Your program passed testing! In some cases, this may be accompanied with additional feedback from the grader.</td>
+      </tr>
+      <tr>
+        <td>**Wrong Answer**</td>
+        <td class="text-danger text-center">**WA**</td>
+        <td>Your program did not crash while executing, but the output it produced was wrong. As for <b class="text-success">AC**, this may be accompanied with additional feedback stating what you did wrong.</td>
+      </tr>
+      <tr>
+        <td>**Runtime Error/Exception**</td>
+        <td class="text-secondary text-center">**RTE**</td>
+        <td>Your program caused a runtime error to occur. This will only occur for native languages like **C** or **C++**. We map many common <b class="text-secondary">RTE**s to more useful descriptions, described below in this page.</td>
+      </tr>
+      <tr>
+        <td>**Invalid Return**</td>
+        <td class="text-warning text-center">**IR**</td>
+        <td>Your program returned with a non-zero exit code (if you're not using a native language like **C++**, then it crashed). For languages like **Python** or **Java**, this will typically be accompanied with the name of the exception your program threw (<i>Case in point</i>: <code>NameError</code> or <code>java.lang.NullPointerException</code>, respectively).</td>
+      </tr>
+      <tr>
+        <td>**Output Limitation Exceeded**</td>
+        <td class="text-danger text-center">**OLE**</td>
+        <td>Your program outputted too much data to <code>stdout</code> (<i>Standard Output Stream Line</i>), typically over **$256$ Megabytes** (though some problems may have custom - generally larger - constraints).</td>
+      </tr>
+      <tr>
+        <td>**Memory Limitation Exceeded**</td>
+        <td class="text-warning text-center">**MLE**</td>
+        <td>Your program ran out of memory. Sometimes, this might manifest itself as an <b class="text-secondary">RTE** with <code>segmentation fault</code> or <code>std::bad_alloc</code>.</td>
+      </tr>
+      <tr>
+        <td>**Time Limitation Exceeded**</td>
+        <td class="text-secondary text-center">**TLE**</td>
+        <td>Your program took too long to execute.</td>
+      </tr>
+      <tr>
+        <td>**Internal Error**</td>
+        <td class="text-danger text-center">**IE**</td>
+        <td>If you see this, it means either the judge encountered an error or the problem-setter's configuration is incorrect. Administrators get notified of every internal error by email, and as such there is no need to do anything else - <b class="text-danger">IE**s will typically be resolved within $24$ hours (<i>or not, who knows (ﾉ*･ω･)ﾉ</i>).</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,81 @@
+<div class="alert alert-warning">
+Bài tập này được cài đặt và chấm bằng trình chấm Custom Checker (Special Judge) thủ công. Trong trường hợp bài tập này được đưa vào bất kỳ Contest nào, nếu Cases hoặc Checker bị lỗi, toàn bộ dữ liệu về bài nộp, bài tập có liên quan sẽ bị xóa, coi như chưa được đưa vào sử dụng và bị loại khỏi đề thi.
+</div>
+
+<p>Trong hệ trục tọa độ $2$ chiều $Oxy$, cho hai đường thẳng:</p>
+<ul>
+<li>$(D): y = ax + b$;</li>
+<li>$(\Delta): y = a'x + b'$.</li>
+</ul>
+<p><strong>Yêu cầu</strong>: Hãy xác định xem hai đường thẳng $(D)$ và $(\Delta)$ song song, cắt nhau hay trùng nhau.</p>
+<h4 class="section-title"><b>Input Specification</b></h4>
+<hr class="close">
+<ul>
+<li>Dòng đầu tiên chứa hai số nguyên $a$, $b$ ($|a|, |b| \le 10^{12}$).</li>
+<li>Dòng thứ hai chứa hai số nguyên $a'$, $b'$ ($|a'|, |b'| \le 10^{12}$).</li>
+</ul>
+<hr>
+<h5>Hệ thống chia Subtasks:</h5>
+<ul>
+<li>$30\%$ số Cases, dữ liệu được giới hạn bởi: $|a|, |b|, |a'|, |b'| \le 10^3$;</li>
+<li>$30\%$ số Cases, dữ liệu được giới hạn bởi: $|a|, |b|, |a'|, |b'| \le 10^5$;</li>
+<li>$20\%$ số Cases, dữ liệu được giới hạn bởi: $|a|, |b|, |a'|, |b'| \le 10^9$;</li>
+<li>$20\%$ số Cases còn lại, dữ liệu không bị giới hạn.
+</ul>
+<h4 class="section-title"><b>Output Specification</b></h4>
+<hr class="close">
+<ul>
+<li>Nếu $(D)$ và $(\Delta)$ song song, in ra kết quả theo đúng cú pháp là <code>Parallel</code>.</li>
+<li>Nếu $(D)$ và $(\Delta)$ trùng nhau, in ra kết quả theo đúng cú pháp là <code>Coincident</code>.</li>
+<li>Nếu $(D)$ và $(\Delta)$ cắt nhau, in ra kết quả theo đúng cú pháp là <code>Intersect x y</code>, với cặp số $(x, y)$ là tọa độ giao điểm của hai đường thẳng này.<br><em>*Các số <b>BẮT BUỘC</b> (kể cả là kết quả là số nguyên) phải làm tròn đến chữ số thập phân thứ $6^{th}$. Kết quả được coi là đúng nếu sai số không vượt quá $10^{-4}$.</em></li>
+</ul>
+<h4 class="section-title"><b>Sample Case(s)</b></h4>
+<hr class="close">
+<div class="row">
+<div class="col">
+<p class="h5">Input #1:</p>
+<pre><code>2 3
+3 4</code></pre>
+</div>
+<div class="col">
+<p class="h5">Output #1:</p>
+<pre><code>Intersect -1.000000 1.000000</code></pre>
+</div>
+</div>
+<p class="h5">Explanation:</p>
+<ul>
+<li>Xem hình bên dưới, ta thấy được:
+<ul>
+<li>Đường <b class="text-primary">màu xanh nước biển</b> là đường thẳng $(D): y = 2x + 3$;</li>
+<li>Đường <b class="text-success">màu xanh lá cây</b> là đường thẳng $(\Delta): y = 3x + 4$.</li>
+</ul></li>
+</ul>
+<img width="100%" src="https://hnoj.edu.vn/martor/cee3329a-4194-4777-a5cc-e06095c3ca07.png" alt="" />
+<hr class="close" style="width: 75%" size="2"
+<div class="row">
+<div class="col">
+<p class="h5">Input #2:</p>
+<pre><code>123456728 1234567194
+123456728 1234569420
+</code></pre>
+</div>
+<div class="col">
+<p class="h5">Output #2:</p>
+<pre><code>Parallel
+</code></pre>
+</div>
+</div>
+<hr class="close" style="width: 75%" size="2">
+<div class="row">
+<div class="col">
+<p class="h5">Input #3:</p>
+<pre><code>123456728 1234567194123
+123456728 1234567194123
+</code></pre>
+</div>
+<div class="col">
+<p class="h5">Output #3:</p>
+<pre><code>Coincident
+</code></pre>
+</div>
+</div>
