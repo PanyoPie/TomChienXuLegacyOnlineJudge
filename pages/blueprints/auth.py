@@ -94,7 +94,7 @@ def signup():
       def send_email():
         with app.app_context():
           with smtplib.SMTP_SSL(SMTP_SENDING_SERVER, SMTP_PORT, context=ssl.create_default_context()) as server:
-            server.login(ACTIVATION_EMAIL_SENDER, "M1d9szre1OcZ8L50")
+            server.login(ACTIVATION_EMAIL_SENDER, "Co cai dai bo")
             message = MIMEMultipart("alternative")
             message["From"] = ACTIVATION_EMAIL_SENDER
             message["To"] = email
